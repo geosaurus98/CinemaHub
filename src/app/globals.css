@@ -1,0 +1,76 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+:root {
+  --bg: #f6f4ef;
+  --bg-raised: #ffffff;
+  --bg-sunken: #ebe8e0;
+  --fg: #1a1814;
+  --muted: #6b665c;
+  --line: #ddd8cc;
+  --accent: #b4730a;
+  --accent-fg: #ffffff;
+  --accent-soft: #f3e3c4;
+  --good: #2f7d4f;
+  --bad: #b5382f;
+  --focus: #1d5fd1;
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --bg: #0d0d10;
+  --bg-raised: #17171c;
+  --bg-sunken: #101014;
+  --fg: #f1eee6;
+  --muted: #9b968a;
+  --line: #2a2a31;
+  --accent: #e8a93c;
+  --accent-fg: #17120a;
+  --accent-soft: #3a2c10;
+  --good: #5fc489;
+  --bad: #f0786d;
+  --focus: #7db0ff;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-raised: var(--bg-raised);
+  --color-sunken: var(--bg-sunken);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+}
+
+html { background: var(--bg); }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+}
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.scroll-x { display: flex; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 0.5rem; scrollbar-width: thin; }
+.scroll-x > * { scroll-snap-align: start; flex: none; }
+
+.poster-art { position: relative; overflow: hidden; background: linear-gradient(160deg, hsl(var(--h) 45% 32%), hsl(calc(var(--h) + 40) 50% 14%)); }
+.poster-art::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 30% 20%, rgb(255 255 255 / 0.18), transparent 55%); }
+
+.backdrop-fade { background: linear-gradient(to top, var(--bg) 0%, color-mix(in srgb, var(--bg) 70%, transparent) 40%, transparent 100%); }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+
+@media print { nav, .no-print { display: none !important; } }

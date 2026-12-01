@@ -1,0 +1,5 @@
+[
+  {"id":1,"title":"The Godfather","year":1972,"rating":null,"genres":["Crime","Drama"],"series":"The Godfather","watched":true},
+  {"id":2,"title":"Spirited Away","year":2001,"rating":9.5,"genres":["Animated","Fantasy","Kids and Family"],"series":null,"watched":false},
+  {"id":3,"title":"A Local Film Not In Catalogue","year":2011,"rating":null,"genres":["Comedy"],"series":null,"watched":true}
+]
